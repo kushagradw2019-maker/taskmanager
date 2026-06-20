@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Smart Task Manager — A beautiful, responsive task manager with priorities, due dates, dark mode, and localStorage persistence." />
+  <meta name="theme-color" content="#6c5ce7" />
+  <title>Smart Task Manager</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app-container" id="app">
+
+    <!-- ====== HEADER ====== -->
+    <header class="app-header" id="appHeader">
+      <div class="header-top">
+        <div>
+          <h1 class="app-title">
+            <span class="icon">⚡</span> Smart Task Manager
+          </h1>
+          <p class="app-subtitle">Organize your day, one task at a time</p>
+        </div>
+        <button
+          class="theme-toggle"
+          id="themeToggle"
+          type="button"
+          aria-label="Toggle dark mode"
+          title="Toggle dark mode"
+        >🌙</button>
+      </div>
+
+      <!-- Stats Badges -->
+      <div class="stats-bar">
+        <div class="stat-badge" id="statTotal">
+          📋 Total <span class="count" id="countTotal">0</span>
+        </div>
+        <div class="stat-badge" id="statPending">
+          ⏳ Pending <span class="count" id="countPending">0</span>
+        </div>
+        <div class="stat-badge" id="statCompleted">
+          ✅ Done <span class="count" id="countCompleted">0</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ====== TASK INPUT PANEL ====== -->
+    <section class="glass-card input-panel" id="inputPanel" aria-label="Add a new task">
+      <!-- Main input row -->
+      <div class="input-row input-row-main">
+        <input
+          type="text"
+          class="task-input"
+          id="taskInput"
+          placeholder="What needs to be done?"
+          maxlength="200"
+          autocomplete="off"
+          aria-label="Task title"
+        />
+        <button class="btn-add" id="btnAdd" type="button" aria-label="Add task">
+          <span>＋</span> Add Task
+        </button>
+      </div>
+      <!-- Meta row: priority + due date -->
+      <div class="input-row input-row-meta">
+        <select class="task-select" id="taskPriority" aria-label="Priority level">
+          <option value="low">🟢 Low Priority</option>
+          <option value="medium">🟡 Medium Priority</option>
+          <option value="high">🔴 High Priority</option>
+        </select>
+        <input
+          type="date"
+          class="task-date"
+          id="taskDueDate"
+          aria-label="Due date"
+        />
+      </div>
+    </section>
+
+    <!-- ====== SEARCH BAR ====== -->
+    <div class="glass-card search-bar" id="searchBar" role="search">
+      <span class="search-icon" aria-hidden="true">🔍</span>
+      <input
+        type="text"
+        class="search-input"
+        id="searchInput"
+        placeholder="Search tasks..."
+        autocomplete="off"
+        aria-label="Search tasks"
+      />
+      <button class="search-clear" id="searchClear" type="button" aria-label="Clear search">✕</button>
+    </div>
+
+    <!-- ====== TAB FILTERS ====== -->
+    <nav class="tab-filters" id="tabFilters" aria-label="Filter tasks">
+      <button class="tab-btn active" data-tab="all" type="button">All</button>
+      <button class="tab-btn" data-tab="pending" type="button">Pending</button>
+      <button class="tab-btn" data-tab="completed" type="button">Completed</button>
+    </nav>
+
+    <!-- ====== TASK LIST ====== -->
+    <main class="task-list" id="taskList" aria-live="polite" aria-label="Task list">
+      <!-- Tasks rendered here by JS -->
+    </main>
+
+    <!-- ====== FOOTER ====== -->
+    <footer class="app-footer">
+      Built with ❤️ &middot; Smart Task Manager &copy; 2026
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
